@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perimeter Pal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-top: 0;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    select,
+    input,
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    select,
+    input {
+      border: 1px solid #cbd5e1;
+    }
+
+    button {
+      margin-top: 20px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 16px;
+      background: #eff6ff;
+      border-radius: 12px;
+    }
+
+    .result h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .formula {
+      font-family: "Courier New", monospace;
+      background: #f8fafc;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .error {
+      color: #b91c1c;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Perimeter Pal</h1>
+    <p>Choose a shape, enter the side lengths, and calculate the perimeter.</p>
+
+    <label for="shape">Shape</label>
+    <select id="shape">
+      <option value="square">Square</option>
+      <option value="rectangle">Rectangle</option>
+    </select>
+
+    <div id="squareInputs">
+      <label for="squareSide">Side length</label>
+      <input type="number" id="squareSide" min="0" step="any" placeholder="Enter side length" />
+    </div>
+
+    <div id="rectangleInputs" class="hidden">
+      <label for="rectLength">Length</label>
+      <input type="number" id="rectLength" min="0" step="any" placeholder="Enter length" />
+
+      <label for="rectWidth">Width</label>
+      <input type="number" id="rectWidth" min="0" step="any" placeholder="Enter width" />
+    </div>
+
+    <button id="calculateBtn">Calculate Perimeter</button>
+
+    <div id="errorMessage" class="error"></div>
+
+    <div id="resultBox" class="result hidden">
+      <h2>Answer</h2>
+      <div id="resultText"></div>
+      <div id="formulaText" class="formula"></div>
+    </div>
+  </div>
+
+  <script>
+    const shapeSelect = document.getElementById("shape");
+    const squareInputs = document.getElementById("squareInputs");
+    const rectangleInputs = document.getElementById("rectangleInputs");
+    const calculateBtn = document.getElementById("calculateBtn");
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const formulaText = document.getElementById("formulaText");
+    const errorMessage = document.getElementById("errorMessage");
+
+    shapeSelect.addEventListener("change", updateInputs);
+    calculateBtn.addEventListener("click", calculatePerimeter);
+
+    function updateInputs() {
+      const shape = shapeSelect.value;
+
+      if (shape === "square") {
+        squareInputs.classList.remove("hidden");
+        rectangleInputs.classList.add("hidden");
+      } else {
+        squareInputs.classList.add("hidden");
+        rectangleInputs.classList.remove("hidden");
+      }
+
+      errorMessage.textContent = "";
+      resultBox.classList.add("hidden");
+    }
+
+    function calculatePerimeter() {
+      const shape = shapeSelect.value;
+      errorMessage.textContent = "";
+      resultBox.classList.add("hidden");
+
+      if (shape === "square") {
+        const side = Number(document.getElementById("squareSide").value);
+
+        if (!isValidNumber(side)) {
+          showError("Please enter a valid side length.");
+          return;
+        }
+
+        const perimeter = 4 * side;
+        resultText.textContent = `The perimeter of the square is ${perimeter}.`;
+        formulaText.textContent = `P = 4 × side = 4 × ${side} = ${perimeter}`;
+      }
+
+      if (shape === "rectangle") {
+        const length = Number(document.getElementById("rectLength").value);
+        const width = Number(document.getElementById("rectWidth").value);
+
+        if (!isValidNumber(length) || !isValidNumber(width)) {
+          showError("Please enter a valid length and width.");
+          return;
+        }
+
+        const perimeter = 2 * (length + width);
+        resultText.textContent = `The perimeter of the rectangle is ${perimeter}.`;
+        formulaText.textContent = `P = 2 × (length + width) = 2 × (${length} + ${width}) = ${perimeter}`;
+      }
+
+      resultBox.classList.remove("hidden");
+    }
+
+    function isValidNumber(value) {
+      return !Number.isNaN(value) && value > 0;
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+    }
+
+    updateInputs();
+  </script>
+</body>
+</html>
